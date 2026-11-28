@@ -12,34 +12,22 @@ describe "Expects a hash code in the payload which will be queried using",
   ".serf-on-deploy-success\n"
 
 on :event, "git-index-deploy" do |event|
-  user = `whoami` # Serf"s executable environments are stripped of even basic information like HOME
-  dir = `eval echo "~#{user}"`.strip
-  `git-index -d #{dir}/.git-index.db -q #{event.payload}`.split(/\n/).each do |match|
-    hash, data = match.split(/:\s+/, 2)
-    path, url = data.split(/\|/, 2)
+  SerfHandler::GitIndex.run(["-q", event.payload]).each_line do |line|
+    next unless match = line.match(/\A([^:]+):\s+([^|]+)\|(.*)\z/)
+    _, hash, path, url = match
+    next unless Dir.exists?(path)
 
-    ENV["SERF_DEPLOY_PAYLOAD"] = event.payload
-    ENV["SERF_DEPLOY_HASH"] = hash
-    ENV["SERF_DEPLOY_PATH"] = path
-    ENV["SERF_DEPLOY_URL"] = url
+    env = {
+      "SERF_DEPLOY_PAYLOAD" => event.payload,
+      "SERF_DEPLOY_HASH"    => hash,
+      "SERF_DEPLOY_PATH"    => path,
+      "SERF_DEPLOY_URL"     => url,
+    }
 
-    success = Dir.cd(path)
-    break unless success
-
-    if File.exists?(File.join(path, ".serf-before-deploy"))
-      system(File.join(path, ".serf-before-deploy"))
-    end
-
-    success = system("git fetch --all && git pull")
-
-    if success && File.exists?(File.join(path, ".serf-on-deploy-success"))
-      system(File.join(path, ".serf-on-deploy-success"))
-    elsif !success && File.exists?(File.join(path, ".serf-on-deploy-failure"))
-      system(File.join(path, ".serf-on-deploy-failure"))
-    end
-
-    if File.exists?(File.join(path, ".serf-after-deploy"))
-      system(File.join(path, ".serf-after-deploy"))
-    end
+    SerfHandler::GitIndex.run_hook(".serf-before-deploy", path, env)
+    success = SerfHandler::GitIndex.run_in_repo("git", ["fetch", "--all"], path) &&
+              SerfHandler::GitIndex.run_in_repo("git", ["pull"], path)
+    SerfHandler::GitIndex.run_hook(success ? ".serf-on-deploy-success" : ".serf-on-deploy-failure", path, env)
+    SerfHandler::GitIndex.run_hook(".serf-after-deploy", path, env)
   end
 end
