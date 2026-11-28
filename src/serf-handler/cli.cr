@@ -2,8 +2,10 @@ require "option_parser"
 
 module SerfHandler
   class Cli < Hash(String, String | Symbol)
-    def initialize
-      super
+    @explicit = Set(String).new
+
+    def initialize(args = ARGV, output = STDOUT)
+      super()
 
       self["type"] = :query
       self["name"] = "list-handlers"
@@ -12,7 +14,7 @@ module SerfHandler
       OptionParser.new do |opts|
         opts.banner = "serf-handler v#{SerfHandler::VERSION}\n\nUsage: serf-handler [options]\n\nWhen given CLI options, payload items that are normally passed to the handler via Serf can be specified manually."
         opts.separator ""
-        opts.on("-t", "--type [TYPE]", "The type of request to trigger -- a query or an event. Defaults to an event.") do |type|
+        opts.on("-t TYPE", "--type TYPE", "The type of request to trigger -- a query or an event. Defaults to a query.") do |type|
           if type == "query"
             self["type"] = :query
           elsif type == "event" || type == "user"
@@ -20,19 +22,22 @@ module SerfHandler
           else
             raise ArgumentError.new("Unknown type #{type}")
           end
+          @explicit << "type"
         end
-        opts.on("-n", "--name [NAME]", "The name of the query or event to trigger.") do |name|
+        opts.on("-n NAME", "--name NAME", "The name of the query or event to trigger.") do |name|
           self["name"] = name
+          @explicit << "name"
         end
-        opts.on("-p", "--payload [PAYLOAD]", "The payload to deliver to the event handler that processes the request.") do |payload|
-          self["payload"] = payload.to_s
+        opts.on("-p PAYLOAD", "--payload PAYLOAD", "The payload to deliver to the event handler that processes the request.") do |payload|
+          self["payload"] = payload
+          @explicit << "payload"
         end
         opts.on("-v", "--version", "Output #{self.class.version_string}") do
-          puts self.class.version_string
+          output.puts self.class.version_string
           exit
         end
         opts.on("-h", "--help", "Show this help") do
-          puts opts
+          output.puts opts
           exit
         end
         opts.invalid_option do |flag|
@@ -40,7 +45,11 @@ module SerfHandler
           STDERR.puts opts
           exit(1)
         end
-      end.parse
+      end.parse(args.dup)
+    end
+
+    def explicit?(key : String) : Bool
+      @explicit.includes?(key)
     end
 
     def self.version_string

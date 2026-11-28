@@ -5,7 +5,6 @@ require "json"
 module SerfHandler
   class Mem
     class_property desc : String = ""
-    class_property event : SerfHandler::Event?
   end
 
   Tasks = TaskList.new
@@ -35,25 +34,35 @@ module SerfHandler
     Tasks << Task.new(type, name, order, desc, &block)
   end
 
-  def self.run
-    result = run_tasks
+  def self.run(args = ARGV, env = ENV, input = STDIN, output = STDOUT) : Nil
+    result = run_tasks(event(args, env, input, output))
 
-    if result && !result.empty?
-      STDOUT.write (result.size > 1 ? result.to_json : result.first.to_s).to_slice
+    unless result.empty?
+      output << (result.size > 1 ? result.to_json : result.first.to_s)
     end
   end
 
-  def self.event
-    unless Mem.event
-      config = SerfHandler::Cli.new
-      Mem.event = SerfHandler::Event.new(
-        type: config["type"].as(Symbol),
-        name: config["name"].as(String),
-        payload: config["payload"].as(String)
-      )
+  def self.event(args = ARGV, env = ENV, input = STDIN, output = STDOUT) : Event?
+    config = Cli.new(args, output)
+    under_serf = env.has_key?("SERF_EVENT")
+    serf_type = Event.env_serf_event(env)
+    return if under_serf && !serf_type && !config.explicit?("type")
+
+    serf_name = case serf_type
+                when :query then env["SERF_QUERY_NAME"]?
+                when :event then env["SERF_USER_EVENT"]?
+                end
+
+    type = config["type"].as(Symbol)
+    type = serf_type || type unless config.explicit?("type")
+    name = config["name"].as(String)
+    name = serf_name || name unless config.explicit?("name")
+    payload = config["payload"].as(String)
+    if under_serf && !config.explicit?("payload")
+      payload = input.gets_to_end.strip
     end
 
-    Mem.event.not_nil! # ameba:disable Lint/NotNil -- Preserve the assertion on the cached value.
+    Event.new(type: type, name: name, payload: payload)
   end
 
   # def self.find_serf_handler_directories
@@ -64,8 +73,10 @@ module SerfHandler
   #   sources.select {|s| FileTest.exist?(s)}
   # end
 
-  def self.run_tasks
+  def self.run_tasks(event = self.event)
     result = [] of String?
+    return result unless event
+
     Tasks.sort.each do |task|
       next if task.type && task.type != event.type
       begin
@@ -84,5 +95,3 @@ module SerfHandler
 end
 
 require "./serf-handler/events/*"
-
-SerfHandler.run

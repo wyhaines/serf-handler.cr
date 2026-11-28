@@ -14,10 +14,10 @@ describe SerfHandler::Event do
   end
 
   it "creates an event with reasonable defaults" do
-    event = SerfHandler::Event.new(payload: "payload")
+    event = SerfHandler::Event.new(env: {} of String => String)
     event.type.should eq :query
     event.name.should eq ""
-    event.payload.should eq "payload"
+    event.payload.should eq ""
   end
 
   it "creates an event when given specific args" do
