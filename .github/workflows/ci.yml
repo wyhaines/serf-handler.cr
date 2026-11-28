@@ -24,6 +24,7 @@ jobs:
         with:
           crystal: ${{ matrix.crystal }}
       - run: crystal spec
+      - run: shards build --without-development
       - if: matrix.crystal == 'latest'
         run: crystal tool format --check
 

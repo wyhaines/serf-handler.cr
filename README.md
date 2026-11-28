@@ -4,7 +4,7 @@
 [![GitHub release](https://img.shields.io/github/release/wyhaines/serf-handler.cr.svg?style=for-the-badge)](https://github.com/wyhaines/serf-handler.cr/releases)
 ![GitHub commits since latest release (by SemVer)](https://img.shields.io/github/commits-since/wyhaines/serf-handler.cr/latest?style=for-the-badge)
 
-TODO: Write a description here
+Serf Handler is a Crystal library and executable for handling HashiCorp Serf user events and queries.
 
 ## Installation
 
@@ -20,15 +20,43 @@ TODO: Write a description here
 
 ## Usage
 
-```crystal
-require "serf-handler"
+Build the executable from this repository and point your Serf agent at it.
+
+```sh
+shards build --release
+serf agent -event-handler=/path/to/bin/serf-handler
 ```
 
-TODO: Write usage instructions here
+With the agent running, use `serf query ping` to check uptime or `serf query list-handlers` to list the available handlers. Serf limits query responses to 1024 bytes by default.
+
+Run a handler manually with `bin/serf-handler -t query -n load-average`. Use `-p` to supply a payload.
+
+To add your own handlers, require the shard in a custom executable and call `SerfHandler.run` after registering them.
+
+```crystal
+require "serf-handler"
+include SerfHandler
+
+describe "Log an announcement from another cluster member."
+on :event, "announce" do |event|
+  STDERR.puts event.payload
+end
+
+SerfHandler.run
+```
+
+Point the agent at your custom executable, then send an announcement with `serf event announce 'Hello, cluster'`.
 
 ## Development
 
-TODO: Write development instructions here
+```sh
+shards install
+crystal spec
+shards build
+crystal tool format --check
+crystal build -o bin/ameba lib/ameba/src/cli.cr
+bin/ameba
+```
 
 ## Contributing
 
