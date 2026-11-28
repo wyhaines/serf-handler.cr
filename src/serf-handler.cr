@@ -53,7 +53,7 @@ module SerfHandler
       )
     end
 
-    Mem.event.not_nil!
+    Mem.event.not_nil! # ameba:disable Lint/NotNil -- Preserve the assertion on the cached value.
   end
 
   # def self.find_serf_handler_directories

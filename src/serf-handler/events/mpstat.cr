@@ -6,6 +6,6 @@ describe "Return a comma separated table of CPU performance information",
 on :query, "mpstat" do |_event|
   `/usr/bin/mpstat`
     .split(/\n/)[2..-1]
-    .map { |r| r.split.join(",").sub(/,/, " ") }
+    .map(&.split.join(",").sub(/,/, " "))
     .join("\n")
 end

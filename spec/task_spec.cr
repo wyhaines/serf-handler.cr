@@ -7,7 +7,7 @@ describe SerfHandler::Task do
 
     nt["order"].should eq 0
     nt["type"].should eq :query
-    nt["name"].should eq nil
+    nt["name"].should be_nil
     nt["description"].should eq ""
   end
 

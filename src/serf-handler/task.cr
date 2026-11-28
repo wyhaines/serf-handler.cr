@@ -57,7 +57,7 @@ module SerfHandler
       name = hsh["name"] if hsh.has_key?("name")
       description = hsh["description"] if hsh.has_key?("description")
       task = hsh["task"] if hsh.has_key?("task")
-      self.new(order: order, type: type, name: name, description: description, task: task)
+      new(order: order, type: type, name: name, description: description, task: task)
     end
   end
 end

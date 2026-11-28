@@ -23,35 +23,35 @@ describe SerfHandler::Cli do
   end
 
   it "accepts query type" do
-    ARGV.replace(%w(-t query))
+    ARGV.replace(%w[-t query])
     config = SerfHandler::Cli.new
 
     config["type"].should eq :query
   end
 
   it "accepts event type" do
-    ARGV.replace(%w(-t event))
+    ARGV.replace(%w[-t event])
     config = SerfHandler::Cli.new
 
     config["type"].should eq :event
   end
 
   it "accepts user type" do
-    ARGV.replace(%w(-t user))
+    ARGV.replace(%w[-t user])
     config = SerfHandler::Cli.new
 
     config["type"].should eq :event
   end
 
   it "accepts a payload value" do
-    ARGV.replace(%w(-p test))
+    ARGV.replace(%w[-p test])
     config = SerfHandler::Cli.new
 
     config["payload"].should eq "test"
   end
 
   it "accepts an arbitrary name" do
-    ARGV.replace(%w(-n xyzzy))
+    ARGV.replace(%w[-n xyzzy])
     config = SerfHandler::Cli.new
 
     config["name"].should eq "xyzzy"

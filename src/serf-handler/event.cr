@@ -16,16 +16,14 @@ module SerfHandler
       @type = :event if @type == :user
     end
 
-    def self.env_serf_event(env = ENV) : Nil | Symbol
-      return nil if !env.has_key?("SERF_EVENT")
+    def self.env_serf_event(env = ENV) : Symbol?
+      return unless env.has_key?("SERF_EVENT")
 
       case env["SERF_EVENT"].downcase
       when "user", "event"
         :event
       when "query"
         :query
-      else
-        nil
       end
     end
   end

@@ -7,7 +7,7 @@ on :query, "load-average" do |_event|
   data = `uptime`.match(/\s*(\d+:\d+:\d+)\s+up\s+(.*?),\s*(\d+\s+\w+),\s*load\s+average:\s+([\d\.]+),\s*([\d\.]+),\s*([\d\.]+)/)
   data = Array(String).new(6) { "" } if data.nil?
   <<-ECSV
-  "time","uptime","users","1 minute load","5 minute load","15 minute load"
-  #{data[1..6].map { |d| "\"#{d}\"" }.join(",")}\n
-  ECSV
+    "time","uptime","users","1 minute load","5 minute load","15 minute load"
+    #{data[1..6].map { |field| "\"#{field}\"" }.join(",")}\n
+    ECSV
 end

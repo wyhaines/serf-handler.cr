@@ -7,7 +7,7 @@ on :query, "monit-status" do |_event|
   data = `monit status`
   chunks = data.scan(/(?:System|Process|Filesystem).*?\n\n/m).map(&.to_a)
 
-  fields = [%w(field data)]
+  fields = [%w[field data]]
   chunks.each do |chunk|
     chunk.each do |lines|
       lines.to_s.split("\n").each do |line|
