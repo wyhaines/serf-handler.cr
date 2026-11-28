@@ -17,15 +17,15 @@ module SerfHandler
     )
     end
 
-    def <=>(another_task)
-      if @order < another_task.order
+    def <=>(other)
+      if @order < other.order
         -1
-      elsif @order > another_task.order
+      elsif @order > other.order
         1
       else
-        if @task.to_s < another_task.task.to_s
+        if @task.to_s < other.task.to_s
           -1
-        elsif @task.to_s > another_task.task.to_s
+        elsif @task.to_s > other.task.to_s
           1
         else
           0

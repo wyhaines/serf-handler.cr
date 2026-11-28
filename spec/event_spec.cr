@@ -36,7 +36,7 @@ describe SerfHandler::Event do
       type: :query,
       payload: "STILL NA",
       env: {
-        "SERF_QUERY_NAME" => "load-avg"
+        "SERF_QUERY_NAME" => "load-avg",
       }
     )
     event.type.should eq :query
@@ -47,12 +47,11 @@ describe SerfHandler::Event do
       type: :event,
       payload: "STILL NA",
       env: {
-        "SERF_USER_EVENT" => "deploy"
+        "SERF_USER_EVENT" => "deploy",
       }
     )
     event.type.should eq :event
     event.name.should eq "deploy"
     event.payload.should eq "STILL NA"
   end
-
 end

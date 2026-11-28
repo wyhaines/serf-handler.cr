@@ -82,15 +82,15 @@ describe SerfHandler::Task do
   end
 
   it "allows it's task to be executed" do
-    task = SerfHandler::Task.new { |_| "7"}
+    task = SerfHandler::Task.new { |_| "7" }
     event = SerfHandler::Event.new(payload: "")
     task.call(event).should eq "7"
   end
 
   it "allows to tasks to be compared" do
-    a = SerfHandler::Task.new(order: 7) { |_| "7"}
-    b = SerfHandler::Task.new(order: 3) { |_| "3"}
-    c = SerfHandler::Task.new(order: 7) { |_| "1"}
+    a = SerfHandler::Task.new(order: 7) { |_| "7" }
+    b = SerfHandler::Task.new(order: 3) { |_| "3" }
+    c = SerfHandler::Task.new(order: 7) { |_| "1" }
 
     (a <=> b).should eq 1
     (b <=> a).should eq -1

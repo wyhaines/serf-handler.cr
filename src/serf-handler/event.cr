@@ -8,12 +8,10 @@ module SerfHandler
       @type = Event.env_serf_event || :query,
       name : String? = nil,
       @payload = STDIN.gets_to_end.strip,
-      env = ENV
+      env = ENV,
     )
       @name = name || (
-        @type == :query ?
-          env["SERF_QUERY_NAME"]?.to_s :
-          env["SERF_USER_EVENT"]?.to_s
+        @type == :query ? env["SERF_QUERY_NAME"]?.to_s : env["SERF_USER_EVENT"]?.to_s
       )
       @type = :event if @type == :user
     end

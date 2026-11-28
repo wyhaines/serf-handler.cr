@@ -1,6 +1,15 @@
 require "./spec_helper"
 
 describe SerfHandler::Cli do
+  around_each do |example|
+    original_argv = ARGV.dup
+    begin
+      example.run
+    ensure
+      ARGV.replace(original_argv)
+    end
+  end
+
   it "returns a version string" do
     SerfHandler::Cli.version_string.should match(/serf-handler v#{SerfHandler::VERSION}-crystal/)
   end
