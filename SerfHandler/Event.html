@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Crystal Docs 0.36.1">
-<meta name="crystal_docs.project_version" content="0.1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="main">
 <meta name="crystal_docs.project_name" content="serf-handler">
 
 
@@ -13,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="serf-handler">
-  <title>SerfHandler::Event - serf-handler 0.1.0</title>
+  <title>SerfHandler::Event - serf-handler main</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -22,9 +23,14 @@
 
 <svg class="hidden">
   <symbol id="octicon-link" viewBox="0 0 16 16">
-    <path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
   </symbol>
 </svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
 <div class="sidebar">
   <div class="sidebar-header">
     <div class="search-box">
@@ -39,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.1.0
+        main
       </span>
     </div>
   </div>
@@ -56,8 +62,18 @@
       
         <ul>
   
-  <li class=" " data-id="serf-handler/SerfHandler/Cli" data-name="serfhandler::cli">
+  <li class="parent " data-id="serf-handler/SerfHandler/Cli" data-name="serfhandler::cli">
       <a href="../SerfHandler/Cli.html">Cli</a>
+      
+        <ul>
+  
+  <li class=" " data-id="serf-handler/SerfHandler/Cli/UsageError" data-name="serfhandler::cli::usageerror">
+      <a href="../SerfHandler/Cli/UsageError.html">UsageError</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -95,12 +111,16 @@
 <div class="main-content">
 <h1 class="type-name">
 
-  <span class="kind">struct</span> SerfHandler::Event
+  <span class="kind">
+    struct
+  </span> SerfHandler::<wbr>Event
 
 </h1>
 
 
   <ul class="superclass-hierarchy"><li class="superclass"><a href="../SerfHandler/Event.html">SerfHandler::Event</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass">Object</li></ul>
+
+
 
 
 
@@ -128,7 +148,9 @@
   </h2>
   
     
-      serf-handler/event.cr
+      <a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/event.cr#L2" target="_blank">
+        serf-handler/event.cr
+      </a>
     
     <br/>
   
@@ -137,6 +159,7 @@
 
 
 
+  
   <h2>
     <a id="constructors" class="anchor" href="#constructors">
   <svg class="octicon-link" aria-hidden="true">
@@ -148,14 +171,14 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new(type=Event.env_serf_event%7C%7C(:query),name:String?=nil,payload=STDIN.gets_to_end.strip,env=ENV)-class-method" class="signature"><strong>.new</strong>(type = <span class="t">Event</span>.env_serf_event || (<span class="n">:query</span>), name : String? = <span class="n">nil</span>, payload = <span class="t">STDIN</span>.gets_to_end.strip, env = <span class="t">ENV</span>)</a>
+        <a href="#new%28type%3ASymbol%7CNil%3Dnil%2Cname%3AString%7CNil%3Dnil%2Cpayload%3AString%7CNil%3Dnil%2Cenv%3DENV%29-class-method" class="signature"><strong>.new</strong>(type : Symbol | Nil = <span class="n">nil</span>, name : String | Nil = <span class="n">nil</span>, payload : String | Nil = <span class="n">nil</span>, env = <span class="t">ENV</span>)</a>
         
       </li>
     
   </ul>
 
 
-
+  
   <h2>
     <a id="class-method-summary" class="anchor" href="#class-method-summary">
   <svg class="octicon-link" aria-hidden="true">
@@ -167,14 +190,16 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#env_serf_event(env=ENV):Symbol?-class-method" class="signature"><strong>.env_serf_event</strong>(env = <span class="t">ENV</span>) : Symbol?</a>
+        <a href="#env_serf_event%28env%3DENV%29%3ASymbol%7CNil-class-method" class="signature"><strong>.env_serf_event</strong>(env = <span class="t">ENV</span>) : Symbol | Nil</a>
         
       </li>
     
   </ul>
 
 
+  
 
+  
   <h2>
     <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
   <svg class="octicon-link" aria-hidden="true">
@@ -186,17 +211,17 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#name:String-instance-method" class="signature"><strong>#name</strong> : String</a>
+        <a href="#name%3AString-instance-method" class="signature"><strong>#name</strong> : String</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#payload:String-instance-method" class="signature"><strong>#payload</strong> : String</a>
+        <a href="#payload%3AString-instance-method" class="signature"><strong>#payload</strong> : String</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#type:Symbol-instance-method" class="signature"><strong>#type</strong> : Symbol</a>
+        <a href="#type%3ASymbol-instance-method" class="signature"><strong>#type</strong> : Symbol</a>
         
       </li>
     
@@ -204,43 +229,50 @@
 
 
 
+  <div class="methods-inherited">
+    
+      
 
 
-<div class="methods-inherited">
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
   
-    
-
-
-    
-
-
-    
-
-
-  
-    
-
-
-    
-
-
-    
-
-
-  
-    
-
-
-    
-
-
-    
-
-
-  
-</div>
-
-
   <h2>
     <a id="constructor-detail" class="anchor" href="#constructor-detail">
   <svg class="octicon-link" aria-hidden="true">
@@ -250,23 +282,25 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(type=Event.env_serf_event||(:query),name:String?=nil,payload=STDIN.gets_to_end.strip,env=ENV)-class-method">
+    <div class="entry-detail" id="new(type:Symbol|Nil=nil,name:String|Nil=nil,payload:String|Nil=nil,env=ENV)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(type = <span class="t">Event</span>.env_serf_event || (<span class="n">:query</span>), name : String? = <span class="n">nil</span>, payload = <span class="t">STDIN</span>.gets_to_end.strip, env = <span class="t">ENV</span>)
+        def self.<strong>new</strong>(type : Symbol | Nil = <span class="n">nil</span>, name : String | Nil = <span class="n">nil</span>, payload : String | Nil = <span class="n">nil</span>, env = <span class="t">ENV</span>)
 
-        <a class="method-permalink" href="#new(type=Event.env_serf_event%7C%7C(:query),name:String?=nil,payload=STDIN.gets_to_end.strip,env=ENV)-class-method">#</a>
+        <a class="method-permalink" href="#new%28type%3ASymbol%7CNil%3Dnil%2Cname%3AString%7CNil%3Dnil%2Cpayload%3AString%7CNil%3Dnil%2Cenv%3DENV%29-class-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/event.cr#L7" target="_blank">View source</a>]
         
       </div>
     </div>
   
 
 
-
+  
   <h2>
     <a id="class-method-detail" class="anchor" href="#class-method-detail">
   <svg class="octicon-link" aria-hidden="true">
@@ -276,23 +310,27 @@
     Class Method Detail
   </h2>
   
-    <div class="entry-detail" id="env_serf_event(env=ENV):Symbol?-class-method">
+    <div class="entry-detail" id="env_serf_event(env=ENV):Symbol|Nil-class-method">
       <div class="signature">
         
-        def self.<strong>env_serf_event</strong>(env = <span class="t">ENV</span>) : Symbol?
+        def self.<strong>env_serf_event</strong>(env = <span class="t">ENV</span>) : Symbol | Nil
 
-        <a class="method-permalink" href="#env_serf_event(env=ENV):Symbol?-class-method">#</a>
+        <a class="method-permalink" href="#env_serf_event%28env%3DENV%29%3ASymbol%7CNil-class-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/event.cr#L21" target="_blank">View source</a>]
         
       </div>
     </div>
   
 
 
+  
 
+  
   <h2>
     <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
   <svg class="octicon-link" aria-hidden="true">
@@ -307,11 +345,13 @@
         
         def <strong>name</strong> : String
 
-        <a class="method-permalink" href="#name:String-instance-method">#</a>
+        <a class="method-permalink" href="#name%3AString-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/event.cr#L3" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -321,11 +361,13 @@
         
         def <strong>payload</strong> : String
 
-        <a class="method-permalink" href="#payload:String-instance-method">#</a>
+        <a class="method-permalink" href="#payload%3AString-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/event.cr#L5" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -335,16 +377,17 @@
         
         def <strong>type</strong> : Symbol
 
-        <a class="method-permalink" href="#type:Symbol-instance-method">#</a>
+        <a class="method-permalink" href="#type%3ASymbol-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/event.cr#L4" target="_blank">View source</a>]
+        
       </div>
     </div>
   
-
 
 
 

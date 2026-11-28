@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Crystal Docs 0.36.1">
-<meta name="crystal_docs.project_version" content="0.1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="main">
 <meta name="crystal_docs.project_name" content="serf-handler">
 
 
@@ -13,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="serf-handler">
-  <title>SerfHandler::Task - serf-handler 0.1.0</title>
+  <title>SerfHandler::Task - serf-handler main</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -22,9 +23,14 @@
 
 <svg class="hidden">
   <symbol id="octicon-link" viewBox="0 0 16 16">
-    <path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
   </symbol>
 </svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
 <div class="sidebar">
   <div class="sidebar-header">
     <div class="search-box">
@@ -39,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.1.0
+        main
       </span>
     </div>
   </div>
@@ -56,8 +62,18 @@
       
         <ul>
   
-  <li class=" " data-id="serf-handler/SerfHandler/Cli" data-name="serfhandler::cli">
+  <li class="parent " data-id="serf-handler/SerfHandler/Cli" data-name="serfhandler::cli">
       <a href="../SerfHandler/Cli.html">Cli</a>
+      
+        <ul>
+  
+  <li class=" " data-id="serf-handler/SerfHandler/Cli/UsageError" data-name="serfhandler::cli::usageerror">
+      <a href="../SerfHandler/Cli/UsageError.html">UsageError</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -95,12 +111,16 @@
 <div class="main-content">
 <h1 class="type-name">
 
-  <span class="kind">struct</span> SerfHandler::Task
+  <span class="kind">
+    struct
+  </span> SerfHandler::<wbr>Task
 
 </h1>
 
 
   <ul class="superclass-hierarchy"><li class="superclass"><a href="../SerfHandler/Task.html">SerfHandler::Task</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass">Object</li></ul>
+
+
 
 
 
@@ -142,7 +162,9 @@
   </h2>
   
     
-      serf-handler/task.cr
+      <a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L2" target="_blank">
+        serf-handler/task.cr
+      </a>
     
     <br/>
   
@@ -151,6 +173,7 @@
 
 
 
+  
   <h2>
     <a id="constructors" class="anchor" href="#constructors">
   <svg class="octicon-link" aria-hidden="true">
@@ -162,14 +185,14 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#new(type=:query,name=nil,order=0,description=&quot;&quot;,&task:SerfHandler::Event-%3EString?)-class-method" class="signature"><strong>.new</strong>(type = <span class="n">:query</span>, name = <span class="n">nil</span>, order = <span class="n">0</span>, description = <span class="s">&quot;&quot;</span>, &task : SerfHandler::Event -> String?)</a>
+        <a href="#new%28type%3ASymbol%3D%3Aquery%2Cname%3ANil%7CString%3Dnil%2Corder%3AInt32%3D0%2Cdescription%3AString%3D%22%22%2C%26task%3ASerfHandler%3A%3AEvent-%3EString%7CNil%29-class-method" class="signature"><strong>.new</strong>(type : Symbol = <span class="n">:query</span>, name : Nil | String = <span class="n">nil</span>, order : Int32 = <span class="n">0</span>, description : String = <span class="s">&quot;&quot;</span>, &task : SerfHandler::Event -> String | Nil)</a>
         
       </li>
     
   </ul>
 
 
-
+  
   <h2>
     <a id="class-method-summary" class="anchor" href="#class-method-summary">
   <svg class="octicon-link" aria-hidden="true">
@@ -181,14 +204,16 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#from_h(hsh)-class-method" class="signature"><strong>.from_h</strong>(hsh)</a>
+        <a href="#from_h%28hsh%29-class-method" class="signature"><strong>.from_h</strong>(hsh)</a>
         
       </li>
     
   </ul>
 
 
+  
 
+  
   <h2>
     <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
   <svg class="octicon-link" aria-hidden="true">
@@ -200,32 +225,32 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#(another_task)-instance-method" class="signature"><strong>#<=></strong>(another_task)</a>
+        <a href="#%3C%3D%3E%28other%29-instance-method" class="signature"><strong>#<=></strong>(other)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#call(*args)-instance-method" class="signature"><strong>#call</strong>(*args)</a>
+        <a href="#call%28%2Aargs%29-instance-method" class="signature"><strong>#call</strong>(*args)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#description:String-instance-method" class="signature"><strong>#description</strong> : String</a>
+        <a href="#description%3AString-instance-method" class="signature"><strong>#description</strong> : String</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#name:String?-instance-method" class="signature"><strong>#name</strong> : String?</a>
+        <a href="#name%3AString%7CNil-instance-method" class="signature"><strong>#name</strong> : String | Nil</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#order:Int32-instance-method" class="signature"><strong>#order</strong> : Int32</a>
+        <a href="#order%3AInt32-instance-method" class="signature"><strong>#order</strong> : Int32</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#task:Proc(SerfHandler::Event,String?)-instance-method" class="signature"><strong>#task</strong> : Proc(SerfHandler::Event, String?)</a>
+        <a href="#task%3AProc%28SerfHandler%3A%3AEvent%2CString%7CNil%29-instance-method" class="signature"><strong>#task</strong> : Proc(SerfHandler::Event, String | Nil)</a>
         
       </li>
     
@@ -240,7 +265,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#type:Symbol-instance-method" class="signature"><strong>#type</strong> : Symbol</a>
+        <a href="#type%3ASymbol-instance-method" class="signature"><strong>#type</strong> : Symbol</a>
         
       </li>
     
@@ -248,53 +273,63 @@
 
 
 
+  <div class="methods-inherited">
+    
+      
 
 
-<div class="methods-inherited">
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
   
-    
-
-
-    
-
-
-    
-
-
-  
-    
-
-
-    
-
-
-    
-
-
-  
-    
-
-
-    
-
-
-    
-
-
-  
-    
-
-
-    
-
-
-    
-
-
-  
-</div>
-
-
   <h2>
     <a id="constructor-detail" class="anchor" href="#constructor-detail">
   <svg class="octicon-link" aria-hidden="true">
@@ -304,23 +339,25 @@
     Constructor Detail
   </h2>
   
-    <div class="entry-detail" id="new(type=:query,name=nil,order=0,description=&quot;&quot;,&task:SerfHandler::Event->String?)-class-method">
+    <div class="entry-detail" id="new(type:Symbol=:query,name:Nil|String=nil,order:Int32=0,description:String=&quot;&quot;,&amp;task:SerfHandler::Event-&gt;String|Nil)-class-method">
       <div class="signature">
         
-        def self.<strong>new</strong>(type = <span class="n">:query</span>, name = <span class="n">nil</span>, order = <span class="n">0</span>, description = <span class="s">&quot;&quot;</span>, &task : <a href="../SerfHandler/Event.html">SerfHandler::Event</a> -> String?)
+        def self.<strong>new</strong>(type : Symbol = <span class="n">:query</span>, name : Nil | String = <span class="n">nil</span>, order : Int32 = <span class="n">0</span>, description : String = <span class="s">&quot;&quot;</span>, &task : <a href="../SerfHandler/Event.html">SerfHandler::Event</a> -> String | Nil)
 
-        <a class="method-permalink" href="#new(type=:query,name=nil,order=0,description=&quot;&quot;,&task:SerfHandler::Event-%3EString?)-class-method">#</a>
+        <a class="method-permalink" href="#new%28type%3ASymbol%3D%3Aquery%2Cname%3ANil%7CString%3Dnil%2Corder%3AInt32%3D0%2Cdescription%3AString%3D%22%22%2C%26task%3ASerfHandler%3A%3AEvent-%3EString%7CNil%29-class-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L11" target="_blank">View source</a>]
         
       </div>
     </div>
   
 
 
-
+  
   <h2>
     <a id="class-method-detail" class="anchor" href="#class-method-detail">
   <svg class="octicon-link" aria-hidden="true">
@@ -335,18 +372,22 @@
         
         def self.<strong>from_h</strong>(hsh)
 
-        <a class="method-permalink" href="#from_h(hsh)-class-method">#</a>
+        <a class="method-permalink" href="#from_h%28hsh%29-class-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L54" target="_blank">View source</a>]
         
       </div>
     </div>
   
 
 
+  
 
+  
   <h2>
     <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
   <svg class="octicon-link" aria-hidden="true">
@@ -356,16 +397,18 @@
     Instance Method Detail
   </h2>
   
-    <div class="entry-detail" id="(another_task)-instance-method">
+    <div class="entry-detail" id="&lt;=&gt;(other)-instance-method">
       <div class="signature">
         
-        def <strong><=></strong>(another_task)
+        def <strong><=></strong>(other)
 
-        <a class="method-permalink" href="#(another_task)-instance-method">#</a>
+        <a class="method-permalink" href="#%3C%3D%3E%28other%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L20" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -375,11 +418,13 @@
         
         def <strong>call</strong>(*args)
 
-        <a class="method-permalink" href="#call(*args)-instance-method">#</a>
+        <a class="method-permalink" href="#call%28%2Aargs%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L36" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -389,25 +434,29 @@
         
         def <strong>description</strong> : String
 
-        <a class="method-permalink" href="#description:String-instance-method">#</a>
+        <a class="method-permalink" href="#description%3AString-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L8" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="name:String?-instance-method">
+    <div class="entry-detail" id="name:String|Nil-instance-method">
       <div class="signature">
         
-        def <strong>name</strong> : String?
+        def <strong>name</strong> : String | Nil
 
-        <a class="method-permalink" href="#name:String?-instance-method">#</a>
+        <a class="method-permalink" href="#name%3AString%7CNil-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L7" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -417,25 +466,29 @@
         
         def <strong>order</strong> : Int32
 
-        <a class="method-permalink" href="#order:Int32-instance-method">#</a>
+        <a class="method-permalink" href="#order%3AInt32-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L5" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="task:Proc(SerfHandler::Event,String?)-instance-method">
+    <div class="entry-detail" id="task:Proc(SerfHandler::Event,String|Nil)-instance-method">
       <div class="signature">
         
-        def <strong>task</strong> : Proc(<a href="../SerfHandler/Event.html">SerfHandler::Event</a>, String?)
+        def <strong>task</strong> : Proc(<a href="../SerfHandler/Event.html">SerfHandler::Event</a>, String | Nil)
 
-        <a class="method-permalink" href="#task:Proc(SerfHandler::Event,String?)-instance-method">#</a>
+        <a class="method-permalink" href="#task%3AProc%28SerfHandler%3A%3AEvent%2CString%7CNil%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
+        
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L9" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -451,6 +504,8 @@
       <br/>
       <div>
         
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L50" target="_blank">View source</a>]
+        
       </div>
     </div>
   
@@ -465,6 +520,8 @@
       <br/>
       <div>
         
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L40" target="_blank">View source</a>]
+        
       </div>
     </div>
   
@@ -473,16 +530,17 @@
         
         def <strong>type</strong> : Symbol
 
-        <a class="method-permalink" href="#type:Symbol-instance-method">#</a>
+        <a class="method-permalink" href="#type%3ASymbol-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
+          [<a href="https://github.com/wyhaines/serf-handler.cr/blob/f4eb6404352b207eccbb39ae4d2ffb0d2e8dc3fa/src/serf-handler/task.cr#L6" target="_blank">View source</a>]
+        
       </div>
     </div>
   
-
 
 
 
