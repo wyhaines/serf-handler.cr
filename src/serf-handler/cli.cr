@@ -2,6 +2,14 @@ require "option_parser"
 
 module SerfHandler
   class Cli < Hash(String, String | Symbol)
+    class UsageError < Exception
+      getter usage : String
+
+      def initialize(message : String, @usage : String)
+        super(message)
+      end
+    end
+
     @explicit = Set(String).new
 
     def initialize(args = ARGV, output = STDOUT)
@@ -20,7 +28,7 @@ module SerfHandler
           elsif type == "event" || type == "user"
             self["type"] = :event
           else
-            raise ArgumentError.new("Unknown type #{type}")
+            raise UsageError.new("Unknown type #{type}", opts.to_s)
           end
           @explicit << "type"
         end
@@ -40,10 +48,11 @@ module SerfHandler
           output.puts opts
           exit
         end
+        opts.missing_option do |flag|
+          raise UsageError.new("#{flag} requires a value", opts.to_s)
+        end
         opts.invalid_option do |flag|
-          STDERR.puts "Error: #{flag} is not a valid option.\n-----"
-          STDERR.puts opts
-          exit(1)
+          raise UsageError.new("#{flag} is not a valid option", opts.to_s)
         end
       end.parse(args.dup)
     end

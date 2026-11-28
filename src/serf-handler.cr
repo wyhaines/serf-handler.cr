@@ -34,12 +34,16 @@ module SerfHandler
     Tasks << Task.new(type, name, order, desc, &block)
   end
 
-  def self.run(args = ARGV, env = ENV, input = STDIN, output = STDOUT) : Nil
+  def self.run(args = ARGV, env = ENV, input = STDIN, output = STDOUT, error = STDERR) : Nil
     result = run_tasks(event(args, env, input, output))
 
     unless result.empty?
       output << (result.size > 1 ? result.to_json : result.first.to_s)
     end
+  rescue ex : Cli::UsageError
+    error.puts "Error: #{ex.message}"
+    error.puts ex.usage
+    exit 1
   end
 
   def self.event(args = ARGV, env = ENV, input = STDIN, output = STDOUT) : Event?

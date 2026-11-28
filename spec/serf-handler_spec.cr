@@ -99,4 +99,18 @@ describe SerfHandler do
     status.success?.should be_true
     output.to_s.should be_empty
   end
+
+  it "prints a usage error without a backtrace and exits 1" do
+    output = IO::Memory.new
+    error = IO::Memory.new
+    status = Process.run("crystal", %w[run src/main.cr -- -t],
+      chdir: File.expand_path("..", __DIR__), output: output, error: error)
+
+    status.exit_code.should eq 1
+    output.to_s.should be_empty
+    error.to_s.should start_with "Error: -t requires a value\n"
+    error.to_s.should contain "Usage: serf-handler [options]"
+    error.to_s.should_not contain "Unhandled exception"
+    error.to_s.should_not contain "\n  from "
+  end
 end

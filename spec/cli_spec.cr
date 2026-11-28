@@ -51,7 +51,22 @@ describe SerfHandler::Cli do
 
   it "requires values for the type, name, and payload options" do
     %w[-t --type -n --name -p --payload].each do |flag|
-      expect_raises(OptionParser::MissingOption) { SerfHandler::Cli.new([flag]) }
+      error = expect_raises(SerfHandler::Cli::UsageError, "#{flag} requires a value") do
+        SerfHandler::Cli.new([flag])
+      end
+      error.usage.should contain "Usage: serf-handler [options]"
+    end
+  end
+
+  it "rejects unknown types" do
+    expect_raises(SerfHandler::Cli::UsageError, "Unknown type bogus") do
+      SerfHandler::Cli.new(%w[-t bogus])
+    end
+  end
+
+  it "rejects invalid options" do
+    expect_raises(SerfHandler::Cli::UsageError, "-x is not a valid option") do
+      SerfHandler::Cli.new(%w[-x])
     end
   end
 end
